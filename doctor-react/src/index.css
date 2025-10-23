@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #318eff;
+  --color-dark: #272727;
+  --color-text: #555555;
+  --color-section: #f9f9f9;
+  --color-lightbg: #fdfdfd;
+  --font-tajawal: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-ubuntu: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-lightbg);
+  color: var(--color-dark);
+  font-family: var(--font-tajawal);
+}
