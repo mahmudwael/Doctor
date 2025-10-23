@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - إدارة الحجوزات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;900&display=swap');
+        
+        :root {
+            --primary-color: #318eff;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --dark-color: #272727;
+            --light-bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-color: #555;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Tajawal", sans-serif;
+        }
+
+        body {
+            background: var(--light-bg);
+            color: var(--dark-color);
+            direction: rtl;
+            line-height: 1.6;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.6); 
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 5% auto; 
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%; 
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--danger-color);
+            text-decoration: none;
+        }
+        
+        .modal h3 {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 15px;
+            background: var(--card-bg);
+        }
+
+        .modal-footer {
+            padding-top: 20px;
+            text-align: left;
+        }
+
+        .save-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+
+        .save-btn:hover {
+            background-color: #2573cc;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .header h2 {
+            font-size: 32px;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .action-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .action-btn:hover {
+            background: #2573cc;
+            transform: translateY(-2px);
+        }
+
+        .action-btn.success {
+            background: var(--success-color);
+        }
+
+        .action-btn.success:hover {
+            background: #218838;
+        }
+
+        .action-btn.danger {
+            background: var(--danger-color);
+        }
+
+        .action-btn.danger:hover {
+            background: #c82333;
+        }
+        
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .metric-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .metric-card.success { border-left-color: var(--success-color); }
+        .metric-card.danger { border-left-color: var(--danger-color); }
+        .metric-card.warning { border-left-color: var(--warning-color); }
+        
+        .metric-card .icon {
+            font-size: 30px;
+            color: var(--primary-color);
+            background: #eef7ff;
+            padding: 10px;
+            border-radius: 50%;
+        }
+        .metric-card.success .icon { color: var(--success-color); background: #e6f5e9; }
+        .metric-card.danger .icon { color: var(--danger-color); background: #f8e8e9; }
+        .metric-card.warning .icon { color: var(--warning-color); background: #fff8e6; }
+
+        .metric-card .info h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .metric-card .info p {
+            font-size: 14px;
+            color: var(--text-color);
+        }
+
+        /* Bookings Section */
+        .bookings-section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .bookings-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .bookings-section h3 {
+            font-size: 24px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .bookings-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        .bookings-table th, .bookings-table td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .bookings-table th {
+            background-color: #f8f8f8;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .bookings-table td {
+            font-size: 15px;
+            color: var(--dark-color);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            min-width: 70px;
+            text-align: center;
+        }
+        .status-badge.pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-badge.confirmed {
+            background-color: #d4edda;
+            color: var(--success-color);
+        }
+        .status-badge.cancelled {
+            background-color: #f8d7da;
+            color: var(--danger-color);
+        }
+        .status-badge.whatsapp {
+            background-color: #d1f7c4;
+            color: #00a884;
+        }
+        
+        .table-action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 16px;
+            transition: 0.2s;
+            font-weight: 500;
+            padding: 5px 8px;
+            border-radius: 4px;
+        }
+        .table-action-btn.confirm {
+            color: var(--success-color);
+        }
+        .table-action-btn.cancel {
+            color: var(--danger-color);
+        }
+        .table-action-btn.whatsapp {
+            color: #00a884;
+        }
+        .table-action-btn:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+            background: rgba(0,0,0,0.05);
+        }
+
+        /* Loading and Empty States */
+        .loading-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-color);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            color: var(--border-color);
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .header h2 {
+                font-size: 24px;
+            }
+            .bookings-section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .bookings-section-header h3 {
+                margin-bottom: 15px;
+            }
+            .header-actions {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-container {
+                margin: 20px auto;
+                padding: 0 15px;
+            }
+            .bookings-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    <!-- Add Booking Modal -->
+    <div id="addBookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3><i class="fa-solid fa-plus-circle"></i> إضافة حجز جديد يدويًا</h3>
+            <form id="manual-booking-form">
+                
+                <div class="form-group">
+                    <label for="manual-name">الاسم كاملاً *</label>
+                    <input type="text" id="manual-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="manual-phone">رقم الهاتف *</label>
+                    <input type="tel" id="manual-phone" required placeholder="مثال: 01xxxxxxxxxx" maxlength="11" minlength="11">
+                </div>
+
+                <div class="form-group">
+                    <label for="manual-service">الخدمة المطلوبة</label>
+                    <select id="manual-service" required>
+                        <option value="حشو وعلاج التسوس">حشو وعلاج التسوس</option>
+                        <option value="تنظيف وتبييض الأسنان">تنظيف وتبييض الأسنان</option>
+                        <option value="تقويم الأسنان">تقويم الأسنان</option>
+                        <option value="استشارة طبية عامة">استشارة طبية عامة</option>
+                        <option value="أخرى">أخرى (ملاحظات)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="manual-date">تاريخ الموعد</label>
+                    <input type="date" id="manual-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="manual-time">وقت الموعد</label>
+                    <input type="time" id="manual-time" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="manual-status">الحالة</label>
+                    <select id="manual-status" required>
+                        <option value="pending">قيد الانتظار</option>
+                        <option value="confirmed">مؤكد</option>
+                        <option value="cancelled">ملغى</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="save-btn"><i class="fa-solid fa-floppy-disk"></i> حفظ الحجز</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-container">
+        
+        <div class="header">
+            <h2><i class="fa-solid fa-gauge-high"></i> لوحة تحكم الحجوزات</h2>
+            <div class="header-actions">
+                <a href="booking.html" class="action-btn">
+                    <i class="fa-solid fa-calendar-day"></i> حجز جديد (للعميل)
+                </a>
+                <button onclick="openModal()" class="action-btn success">
+                    <i class="fa-solid fa-plus"></i> إضافة حجز يدوي
+                </button>
+                <button onclick="logout()" class="action-btn danger">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> خروج
+                </button>
+            </div>
+        </div>
+
+        <!-- Metrics -->
+        <div class="metrics-grid">
+            
+            <div class="metric-card">
+                <div class="info">
+                    <h3 id="bookings-pending">0</h3>
+                    <p>حجوزات قيد الانتظار</p>
+                </div>
+                <div class="icon"><i class="fa-solid fa-hourglass-half"></i></div>
+            </div>
+            
+            <div class="metric-card success">
+                <div class="info">
+                    <h3 id="bookings-confirmed">0</h3>
+                    <p>الحجوزات المؤكدة</p>
+                </div>
+                <div class="icon"><i class="fa-solid fa-circle-check"></i></div>
+            </div>
+
+            <div class="metric-card danger">
+                <div class="info">
+                    <h3 id="bookings-cancelled">0</h3>
+                    <p>الحجوزات الملغاة</p>
+                </div>
+                <div class="icon"><i class="fa-solid fa-circle-xmark"></i></div>
+            </div>
+
+            <div class="metric-card warning">
+                <div class="info">
+                    <h3 id="bookings-total">0</h3>
+                    <p>إجمالي الحجوزات</p>
+                </div>
+                <div class="icon"><i class="fa-solid fa-list-ol"></i></div>
+            </div>
+            
+        </div>
+
+        <!-- Bookings Table -->
+        <div class="bookings-section">
+            <div class="bookings-section-header">
+                <h3><i class="fa-solid fa-list-check"></i> قائمة الحجوزات (الأحدث أولاً)</h3>
+                <button onclick="clearAllBookings()" class="action-btn danger">
+                    <i class="fa-solid fa-trash-can"></i> مسح جميع الحجوزات
+                </button>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>الاسم</th>
+                            <th>رقم الهاتف</th>
+                            <th>نوع الزيارة</th>
+                            <th>التاريخ</th>
+                            <th>الوقت</th>
+                            <th>الحالة</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookings-list">
+                        <tr><td colspan="8" class="loading-state">جاري تحميل الحجوزات...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // استيراد Firebase functions
+        import { 
+            db, 
+            rtdb, 
+            ref, 
+            push, 
+            onValue, 
+            set, 
+            remove 
+        } from './firebase_config.js';
+
+        // ===============================================
+        // ** المتغيرات الأساسية **
+        // ===============================================
+        const WHATSAPP_NUMBER = '201099448835';
+        const BOOKINGS_COLLECTION = 'bookings';
+        const SLOTS_COLLECTION = 'bookedSlots';
+
+        const APPOINTMENT_DURATION_MINUTES = 30;
+        const CLINIC_OPEN_TIME = { hours: 8, minutes: 30 };
+        const CLINIC_CLOSE_TIME = { hours: 22, minutes: 0 };
+
+        function generateAllSlots() {
+            const slots = [];
+            let currentTime = CLINIC_OPEN_TIME.hours * 60 + CLINIC_OPEN_TIME.minutes;
+            const closeTime = CLINIC_CLOSE_TIME.hours * 60 + CLINIC_CLOSE_TIME.minutes;
+
+            while (currentTime < closeTime) {
+                const hour = Math.floor(currentTime / 60);
+                const minute = currentTime % 60;
+                
+                const time24h = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+                
+                const hour12 = hour % 12 || 12;
+                const period = hour < 12 || hour === 24 ? 'ص' : 'م'; 
+                const displayTime = `${hour12}:${String(minute).padStart(2, '0')} ${period}`;
+
+                slots.push({ time24h, displayTime });
+
+                currentTime += APPOINTMENT_DURATION_MINUTES;
+            }
+            return slots;
+        }
+        const ALL_AVAILABLE_SLOTS = generateAllSlots();
+
+        // ===============================================
+        // ** وظائف Modal **
+        // ===============================================
+        window.openModal = function() {
+            document.getElementById('addBookingModal').style.display = 'block';
+        }
+
+        window.closeModal = function() {
+            document.getElementById('addBookingModal').style.display = 'none';
+        }
+
+        window.logout = function() {
+            sessionStorage.removeItem('isAuthenticated');
+            window.location.href = 'login.html'; 
+        }
+
+        // ===============================================
+        // ** وظائف Status Badge **
+        // ===============================================
+        function getStatusBadge(status) {
+            switch (status) {
+                case 'confirmed': 
+                    return '<span class="status-badge confirmed"><i class="fa-solid fa-check"></i> مؤكد</span>';
+                case 'cancelled': 
+                    return '<span class="status-badge cancelled"><i class="fa-solid fa-xmark"></i> ملغى</span>';
+                case 'pending': 
+                default: 
+                    return '<span class="status-badge pending"><i class="fa-solid fa-hourglass-half"></i> قيد الانتظار</span>';
+            }
+        }
+
+        // ===============================================
+        // ** وظيفة عرض البيانات **
+        // ===============================================
+        function renderDashboard(bookingsData = []) {
+            const bookingsListBody = document.getElementById('bookings-list');
+            bookingsListBody.innerHTML = '';
+
+            // حساب الإحصائيات
+            const confirmedCount = bookingsData.filter(b => b.status === 'confirmed').length;
+            const cancelledCount = bookingsData.filter(b => b.status === 'cancelled').length;
+            const pendingCount = bookingsData.filter(b => b.status === 'pending').length;
+            const totalCount = bookingsData.length;
+
+            // تحديث الإحصائيات
+            document.getElementById('bookings-pending').textContent = pendingCount;
+            document.getElementById('bookings-confirmed').textContent = confirmedCount;
+            document.getElementById('bookings-cancelled').textContent = cancelledCount;
+            document.getElementById('bookings-total').textContent = totalCount;
+
+            if (totalCount === 0) {
+                bookingsListBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            <i class="fa-solid fa-calendar-xmark"></i>
+                            <div>لا توجد حجوزات حالياً في النظام</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            // ترتيب الحجوزات حسب التاريخ والوقت (الأقرب أولاً)
+            const sortedBookings = bookingsData.slice().sort((a, b) => {
+                const dateA = new Date(a.fullDate || a.date);
+                const dateB = new Date(b.fullDate || b.date);
+                
+                if (dateA.getTime() !== dateB.getTime()) {
+                    return dateA.getTime() - dateB.getTime();
+                }
+                
+                // مقارنة الوقت إذا كان متوفراً
+                const timeA = a.time || '00:00';
+                const timeB = b.time || '00:00';
+                return timeA.localeCompare(timeB);
+            });
+
+            // عرض الحجوزات
+            sortedBookings.forEach(booking => {
+                const row = document.createElement('tr');
+                const bookingId = booking.id || booking.key;
+                row.setAttribute('data-id', bookingId);
+                row.setAttribute('data-status', booking.status);
+                
+                // إنشاء أزرار الإجراءات
+                let actionsHtml = '';
+                if (booking.status === 'confirmed') {
+                    actionsHtml = `
+                        <button class="table-action-btn cancel" onclick="updateStatus('${bookingId}', 'cancelled')" title="إلغاء الحجز">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        <button class="table-action-btn whatsapp" onclick="openWhatsapp('${booking.phone}', '${booking.name}', '${booking.displayDate || booking.date}', '${booking.time}', '${bookingId}', '${booking.status}', '${booking.service}')" title="إرسال رسالة واتساب">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </button>
+                    `;
+                } else if (booking.status === 'cancelled') {
+                    actionsHtml = `
+                        <span style="font-size:12px; color:var(--danger-color);">تم الإلغاء</span>
+                        <button class="table-action-btn confirm" onclick="updateStatus('${bookingId}', 'pending')" title="استرجاع الحجز">
+                            <i class="fa-solid fa-arrow-rotate-right"></i>
+                        </button>
+                    `;
+                } else { // pending
+                    actionsHtml = `
+                        <button class="table-action-btn confirm" onclick="updateStatus('${bookingId}', 'confirmed')" title="تأكيد الحجز">
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button class="table-action-btn cancel" onclick="updateStatus('${bookingId}', 'cancelled')" title="إلغاء الحجز">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        <button class="table-action-btn whatsapp" onclick="openWhatsapp('${booking.phone}', '${booking.name}', '${booking.displayDate || booking.date}', '${booking.time}', '${bookingId}', '${booking.status}', '${booking.service}')" title="إرسال رسالة واتساب">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </button>
+                    `;
+                }
+                
+                const displayId = bookingId ? bookingId.substring(0, 8) : 'N/A';
+
+                let displayTime = 'غير محدد';
+                if (booking.time) {
+                    if (booking.time.includes('ص') || booking.time.includes('م')) {
+                        displayTime = booking.time;
+                    } else {
+                        const slot = ALL_AVAILABLE_SLOTS.find(s => s.time24h === booking.time);
+                        displayTime = slot ? slot.displayTime : booking.time;
+                    }
+                }
+
+                const displayDate = booking.displayDate || booking.date || booking.fullDate || 'غير محدد';
+                const displayService = booking.service || 'غير محدد';
+                const displayName = booking.name || 'غير محدد';
+                const displayPhone = booking.phone || 'غير محدد';
+
+                row.innerHTML = `
+                    <td>${displayId}</td>
+                    <td>${displayName}</td>
+                    <td>${displayPhone}</td>
+                    <td>${displayService}</td>
+                    <td>${displayDate}</td>
+                    <td>${displayTime}</td>
+                    <td>${getStatusBadge(booking.status)}</td>
+                    <td>${actionsHtml}</td>
+                `;
+                bookingsListBody.appendChild(row);
+            });
+        }
+
+        // ===============================================
+        // ** وظيفة تحديث الحالة **
+        // ===============================================
+        window.updateStatus = async function(bookingId, newStatus) {
+            const statusText = newStatus === 'confirmed' ? 'مؤكد' : newStatus === 'cancelled' ? 'ملغى' : 'قيد الانتظار';
+            if (!confirm(`هل أنت متأكد من تغيير حالة الحجز ${bookingId} إلى ${statusText}؟`)) {
+                return;
+            }
+            
+            try {
+                // تحديث حالة الحجز في Firebase
+                const bookingRef = ref(rtdb, `${BOOKINGS_COLLECTION}/${bookingId}/status`);
+                await set(bookingRef, newStatus);
+                
+                alert(`تم تحديث حالة الحجز بنجاح!`);
+            } catch (error) {
+                console.error('Error updating booking status:', error);
+                alert('حدث خطأ أثناء تحديث حالة الحجز. يرجى المحاولة مرة أخرى.');
+            }
+        }
+
+        // ===============================================
+        // ** وظيفة فتح الواتساب **
+        // ===============================================
+        window.openWhatsapp = function(phone, name, date, time, id, status, service) {
+            let message;
+            const fullPhone = phone.replace(/\D/g, ''); 
+            const serviceName = service || 'الحجز'; 
+
+            if (status === 'confirmed') {
+                message = `مرحباً ${name}، نود تذكيرك بموعدك المؤكد في عيادة الدكتور كريم لخدمة *${serviceName}* بتاريخ *${date}* الساعة *${time}*. نرجو الالتزام بالموعد. شكراً لك! (ID: ${id})`;
+            } else {
+                message = `مرحباً ${name}، نؤكد استلام طلب حجز موعدك لخدمة *${serviceName}* بتاريخ *${date}* الساعة *${time}*.
+
+للتأكيد النهائي، يرجى الرد على هذه الرسالة. (ID: ${id})`;
+            }
+
+            const whatsappMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${"+2"+fullPhone}?text=${whatsappMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // ===============================================
+        // ** وظيفة مسح جميع الحجوزات **
+        // ===============================================
+        window.clearAllBookings = async function() {
+            if (confirm("تحذير: هل أنت متأكد من مسح جميع بيانات الحجوزات؟ لا يمكن التراجع عن هذا الإجراء.")) {
+                try {
+                    // مسح جميع الحجوزات
+                    const bookingsRef = ref(rtdb, BOOKINGS_COLLECTION);
+                    await set(bookingsRef, null);
+                    
+                    // مسح جميع المواعيد المحجوزة
+                    const slotsRef = ref(rtdb, SLOTS_COLLECTION);
+                    await set(slotsRef, null);
+
+                    alert("تم مسح جميع الحجوزات والمواعيد بنجاح.");
+                } catch (error) {
+                    console.error('Error deleting all bookings:', error);
+                    alert('حدث خطأ أثناء مسح جميع الحجوزات. يرجى المحاولة مرة أخرى.');
+                }
+            }
+        }
+
+        // ===============================================
+        // ** وظيفة إضافة حجز يدوي **
+        // ===============================================
+        document.getElementById('manual-booking-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('manual-name').value.trim();
+            const phone = document.getElementById('manual-phone').value.trim();
+            const service = document.getElementById('manual-service').value;
+            const fullDate = document.getElementById('manual-date').value;
+            const time = document.getElementById('manual-time').value;
+            const status = document.getElementById('manual-status').value;
+            
+            const dateObj = new Date(fullDate);
+            const displayDate = dateObj.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+            
+            const timeParts = time.split(':');
+            let hours = parseInt(timeParts[0]);
+            const minutes = timeParts[1];
+            const ampm = hours >= 12 ? 'م' : 'ص';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            const formattedMinutes = minutes.padStart(2, '0'); 
+            const displayTime = `${hours}:${formattedMinutes} ${ampm}`;
+
+            const newBooking = {
+                name: name,
+                phone: phone,
+                service: service,
+                doctor: 'د. كريم عبدالله',
+                date: displayDate,
+                fullDate: fullDate,
+                time: displayTime,
+                status: status,
+                createdAt: new Date().toISOString(),
+                source: 'manual_booking'
+            };
+
+            try {
+                const newBookingRef = push(ref(rtdb, BOOKINGS_COLLECTION), newBooking);
+                
+                if (status !== 'cancelled') {
+                    // حجز الموعد في مجموعة المواعيد المحجوزة
+                    const slotLockData = {
+                        fullDate: fullDate,
+                        time: time,
+                        bookedAt: new Date().toISOString(),
+                        source: 'manual_booking'
+                    };
+                    await push(ref(rtdb, SLOTS_COLLECTION), slotLockData);
+                }
+                
+                alert(`تم إضافة الحجز اليدوي بنجاح (ID: ${newBookingRef.key.substring(0, 8)})`);
+                closeModal();
+                this.reset();
+            } catch (err) {
+                console.error('Failed to add manual booking', err);
+                alert('حدث خطأ أثناء إضافة الحجز اليدوي. يرجى المحاولة مرة أخرى.');
+            }
+        });
+
+        // ===============================================
+        // ** وظيفة الاستماع لـ Firebase **
+        // ===============================================
+        function setupFirebaseListener() {
+            if (!rtdb) {
+                renderDashboard();
+                return;
+            }
+            
+            try {
+                const bookingsRef = ref(rtdb, BOOKINGS_COLLECTION);
+                
+                onValue(bookingsRef, (snapshot) => {
+                    const bookingsData = [];
+                    const data = snapshot.val();
+                    
+                     if (data) {
+                         Object.keys(data).forEach(key => {
+                             bookingsData.push({
+                                 id: key,
+                                 key: key,
+                                 ...data[key]
+                             });
+                         });
+                     }
+                     
+                     console.log(`تم جلب ${bookingsData.length} حجز من Firebase.`);
+                     console.log('بيانات الحجوزات:', bookingsData);
+                     renderDashboard(bookingsData);
+                }, (error) => {
+                    console.error("Error listening to Firebase bookings:", error);
+                    document.getElementById('bookings-list').innerHTML = `
+                        <tr>
+                            <td colspan="8" style="text-align:center; color: var(--danger-color);">
+                                فشل الاتصال بقاعدة البيانات. يرجى المحاولة مرة أخرى.
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+            } catch (error) {
+                console.error("Error setting up Firebase listener:", error);
+                renderDashboard();
+            }
+        }
+
+        // ===============================================
+        // ** تهيئة الصفحة **
+        // ===============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // تحقق من وجود مفتاح تسجيل الدخول
+            const isAuthenticated = sessionStorage.getItem('isAuthenticated');
+            if (!isAuthenticated) {
+                // إعادة التوجيه إلى صفحة تسجيل الدخول إذا لم يكن المستخدم مسجلاً
+                window.location.href = 'login.html'; 
+                return;
+            }
+            
+            // بدء جلب البيانات
+            setupFirebaseListener();
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد - د.كريم عبدالله</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;600;800&display=swap');
+        
+        :root {
+            --primary-color: #318eff;
+            --success-color: #28a745;
+            --dark-color: #272727;
+            --light-bg: #fdfdfd;
+            --text-color: #555;
+            --error-color: #dc3545; 
+            --current-day-color: #ff9800;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Tajawal", sans-serif;
+        }
+
+        body {
+            background: var(--light-bg);
+            color: var(--dark-color);
+            direction: rtl;
+            line-height: 1.6;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav h1 {
+            font-family: "Ubuntu", sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav span i {
+            background: transparent;
+            color: var(--primary-color);
+            padding: 0;
+            border-radius: 0;
+            font-size: 24px;
+        }
+
+        nav a {
+            text-decoration: none; 
+            color: var(--primary-color); 
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .notes-section {
+            background: linear-gradient(135deg, #eef7ff 0%, #f0f8ff 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .notes-section h3 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .notes-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .notes-card h4 {
+            color: var(--primary-color);
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notes-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .notes-card ul li {
+            padding: 5px 0;
+            color: var(--text-color);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notes-card ul li i {
+            color: var(--success-color);
+            font-size: 12px;
+        }
+
+        .price-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .price-item .service-name {
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .price-item .price {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .booking-page {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .booking-header h2 {
+            font-size: 38px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .booking-header p {
+            color: var(--text-color);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .booking-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background: var(--border-color);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--border-color);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            margin-bottom: 10px;
+            transition: 0.3s;
+            border: 3px solid var(--card-bg);
+        }
+
+        .step.active .step-icon {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .step.completed .step-icon {
+            background: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .step-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        .step.active .step-label,
+        .step.completed .step-label {
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+
+        .booking-section {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .booking-section h3 {
+            font-size: 24px;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            border: 2px solid var(--border-color);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+            position: relative;
+            background: var(--card-bg);
+        }
+
+        .service-card .check-icon {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: var(--success-color);
+            font-size: 20px;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card.selected .check-icon {
+            display: block;
+            opacity: 1;
+        }
+
+        .service-card:hover, .service-card.selected {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(49, 142, 255, 0.2);
+            background: #eef7ff;
+            transform: translateY(-2px);
+        }
+
+        .service-card i {
+            font-size: 30px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .service-card h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            color: var(--text-color);
+        }
+
+        .doctor-options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .doctor-card {
+            border: 2px solid var(--border-color);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 250px;
+            text-align: center;
+            transition: 0.3s;
+            min-height: 200px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--card-bg);
+        }
+
+        .doctor-card:hover, .doctor-card.selected {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(49, 142, 255, 0.2);
+            background: #eef7ff;
+            transform: translateY(-2px);
+        }
+
+        .doctor-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 3px solid var(--primary-color);
+        }
+
+        .doctor-card h4 {
+            font-size: 16px;
+            color: var(--dark-color);
+            margin-top: 5px;
+            font-weight: 700;
+        }
+
+        .doctor-card span {
+            font-size: 12px;
+            color: var(--text-color);
+            display: block;
+            margin-top: 5px;
+        }
+
+        .time-date-selector {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .calendar-container {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background: var(--card-bg);
+        }
+
+        .calendar-container h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .month-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .month-nav-btn {
+            background: none; 
+            border: 1px solid var(--primary-color); 
+            color: var(--primary-color); 
+            padding: 8px 12px; 
+            border-radius: 6px; 
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+
+        .month-nav-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .month-nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .day-cell {
+            padding: 10px 0;
+            border-radius: 6px;
+            background: #f9f9f9;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            opacity: 0.9;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .day-header {
+            background: none !important;
+            cursor: default !important;
+            opacity: 1 !important;
+            text-decoration: none !important;
+            font-weight: bold !important;
+            color: var(--dark-color);
+            padding: 8px 0;
+            border-radius: 0;
+            font-size: 13px;
+            border: none !important;
+        }
+
+        .day-cell.available:hover, 
+        .day-cell.available.selected {
+            background: var(--primary-color);
+            color: white;
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .day-cell.current-day {
+            border: 2px solid var(--current-day-color);
+            font-weight: 700;
+            background: #fff3e0;
+        }
+
+        .day-cell.disabled {
+            background: #eee;
+            cursor: not-allowed;
+            opacity: 0.5;
+            color: #999;
+        }
+
+        .time-slots-container {
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .time-slots-container h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .time-slot {
+            padding: 10px 15px;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+            user-select: none;
+            font-weight: 500;
+            background: var(--card-bg);
+        }
+
+        .time-slot:hover, .time-slot.selected {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .time-slot.disabled {
+            background: #eee;
+            color: #aaa;
+            border-color: #ddd;
+            cursor: not-allowed;
+            text-decoration: line-through; 
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+            font-size: 16px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            background: var(--card-bg);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 5px rgba(49, 142, 255, 0.2);
+        }
+
+        .form-group input.error {
+            border-color: var(--error-color) !important;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background: #2573cc;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(49, 142, 255, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        #success-message, #error-message {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        #success-message {
+            background: var(--success-color);
+            color: white;
+        }
+
+        #error-message {
+            background: #f8d7da;
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .booking-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px dashed var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .booking-summary h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 5px 0;
+        }
+
+        .summary-item strong {
+            color: var(--dark-color);
+        }
+
+        @media (max-width: 768px) {
+            .time-date-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-steps {
+                flex-wrap: wrap;
+            }
+            
+            .step {
+                width: 50%;
+                margin-bottom: 20px;
+            }
+            
+            .booking-steps::before {
+                display: none;
+            }
+            
+            .booking-header h2 {
+                font-size: 30px;
+            }
+            
+            .doctor-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .doctor-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .service-options {
+                grid-template-columns: 1fr;
+            }
+            
+            nav {
+                padding: 15px 20px;
+            }
+            
+            .booking-page {
+                margin: 20px auto;
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .booking-header h2 {
+                font-size: 24px;
+            }
+            
+            .booking-section {
+                padding: 20px;
+            }
+            
+            .booking-section h3 {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .notes-section {
+                padding: 20px;
+            }
+            
+            .notes-section h3 {
+                font-size: 20px;
+            }
+            
+            .price-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .notes-section {
+                padding: 15px;
+            }
+            
+            .notes-card {
+                padding: 15px;
+            }
+            
+            .notes-card h4 {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    <nav>
+        <h1>DR.KAREM <span><i class="fa-solid fa-tooth"></i></span></h1>
+        <a href="../index.html">
+            <i class="fa-solid fa-home"></i> الصفحة الرئيسية
+        </a>
+    </nav>
+
+    <div class="booking-page">
+        <div class="booking-header">
+            <h2>احجز موعدك الآن 🗓️</h2>
+            <p>نظام حجز سهل ومريح لضمان حصولك على أفضل رعاية طبية. اتبع الخطوات البسيطة لتأكيد موعدك مع د. كريم عبدالله</p>
+        </div>
+
+        <div id="success-message">
+            <i class="fa-solid fa-circle-check"></i> تم حجز الموعد بنجاح! سيتم التواصل معك قريباً لتأكيد التفاصيل.
+        </div>
+        
+        <div id="error-message">
+            <i class="fa-solid fa-triangle-exclamation"></i> خطأ في البيانات: يرجى التأكد من ملء جميع الحقول المطلوبة بشكل صحيح.
+        </div>
+
+        <div class="booking-steps">
+            <div class="step active" data-step="1">
+                <div class="step-icon">1</div>
+                <div class="step-label">اختيار الخدمة</div>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-icon">2</div>
+                <div class="step-label">اختيار الطبيب</div>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-icon">3</div>
+                <div class="step-label">التاريخ والوقت</div>
+            </div>
+            <div class="step" data-step="4">
+                <div class="step-icon">4</div>
+                <div class="step-label">تأكيد البيانات</div>
+            </div>
+        </div>
+
+        <form id="booking-form" action="javascript:void(0);">
+            
+            <div class="booking-section" id="step-service">
+                <h3><i class="fa-solid fa-tooth"></i> اختر الخدمة الطبية المطلوبة</h3>
+                <div class="service-options">
+                    
+                    <div class="service-card selected" data-service-name="حشو وعلاج التسوس">
+                        <i class="fa-solid fa-syringe"></i>
+                        <span class="check-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        <h4>حشو وعلاج التسوس</h4>
+                        <p>علاج جذور الأسنان وحشوات تجميلية بضمان عالي الجودة</p>
+                        <input type="radio" name="service" value="حشو وعلاج التسوس" style="display:none;" checked data-cost="200">
+                    </div>
+                    
+                    <div class="service-card" data-service-name="تنظيف وتبييض الأسنان">
+                        <i class="fa-solid fa-spray-can-sparkles"></i>
+                        <span class="check-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        <h4>تنظيف وتبييض الأسنان</h4>
+                        <p>إزالة الجير والتصبغات بالليزر لابتسامة هوليوود</p>
+                        <input type="radio" name="service" value="تنظيف وتبييض الأسنان" style="display:none;" data-cost="1500">
+                    </div>
+                    
+                    <div class="service-card" data-service-name="تقويم الأسنان">
+                        <i class="fa-solid fa-people-arrows"></i>
+                        <span class="check-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        <h4>تقويم الأسنان</h4>
+                        <p>تصحيح الفك والأسنان الملتوية بتقنيات التقويم الحديثة</p>
+                        <input type="radio" name="service" value="تقويم الأسنان" style="display:none;" data-cost="500">
+                    </div>
+                    
+                    <div class="service-card" data-service-name="استشارة طبية عامة">
+                        <i class="fa-solid fa-hand-holding-medical"></i>
+                        <span class="check-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        <h4>استشارة طبية عامة</h4>
+                        <p>فحص شامل وتحديد الخطة العلاجية المناسبة</p>
+                        <input type="radio" name="service" value="استشارة طبية عامة" style="display:none;" data-cost="100">
+                    </div>
+                    
+                </div>
+                <button type="button" class="submit-btn next-step" data-step-to="2">
+                    الخطوة التالية: اختيار الطبيب <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <div class="booking-section" id="step-doctor" style="display:none;">
+                <h3><i class="fa-solid fa-user-doctor"></i> اختر الطبيب المعالج</h3>
+                <div class="doctor-options">
+                    
+                    <div class="doctor-card selected" data-doctor-name="د. كريم عبدالله">
+                        <img src="../doctor.png" alt="Dr. Karim Abdullah" onerror="this.src='https://via.placeholder.com/80/318eff/ffffff?text=K'">
+                        <h4>د. كريم عبدالله</h4>
+                        <span>استشاري طب وجراحة الفم والأسنان</span>
+                        <input type="radio" name="doctor" value="د. كريم عبدالله" style="display:none;" checked>
+                    </div>
+                    
+                    <div class="doctor-card" data-doctor-name="د. المساعد">
+                        <img src="https://via.placeholder.com/80/f0f0f0/272727?text=A" alt="Dr. Assistant">
+                        <h4>د. المساعد (فحص أولي)</h4>
+                        <span>طبيب عام لطب الأسنان</span>
+                        <input type="radio" name="doctor" value="د. المساعد" style="display:none;">
+                    </div>
+                    
+                </div>
+                <button type="button" class="submit-btn next-step" data-step-to="3">
+                    الخطوة التالية: التاريخ والوقت <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <div class="booking-section" id="step-time" style="display:none;">
+                <h3><i class="fa-solid fa-clock"></i> حدد التاريخ والوقت المناسب</h3>
+                <div class="time-date-selector">
+                    
+                    <div class="calendar-container">
+                        <h4 id="current-month-year">جاري التحميل...</h4>
+                        <div class="month-navigation">
+                            <button type="button" onclick="changeMonth(-1)" class="month-nav-btn" id="prev-month">&lt;&lt; الشهر السابق</button>
+                            <button type="button" onclick="changeMonth(1)" class="month-nav-btn" id="next-month">الشهر التالي &gt;&gt;</button>
+                        </div>
+                        <div class="days-grid" id="days-grid">
+                            <span class="day-header">أحد</span>
+                            <span class="day-header">إثن</span>
+                            <span class="day-header">ثلا</span>
+                            <span class="day-header">أرب</span>
+                            <span class="day-header">خمي</span>
+                            <span class="day-header">جمعة</span>
+                            <span class="day-header">سبت</span>
+                        </div>
+                        <p style="font-size:12px; margin-top:15px; color:var(--primary-color);">
+                            الأزرق: متاح، الشطب: محجوز/مغلق، البرتقالي: اليوم الحالي
+                        </p>
+                    </div>
+                    
+                    <div class="time-slots-container">
+                        <h4>الأوقات المتاحة ليوم <span id="selected-date-display">...</span></h4>
+                        <div class="time-slots" id="time-slots"> 
+                            <p style="color:var(--text-color);">اختر تاريخاً من التقويم لعرض المواعيد المتاحة</p>
+                        </div>
+                        <p id="no-slots-message" style="color:var(--error-color); margin-top: 15px; display: none;">
+                            لا توجد مواعيد متاحة في هذا اليوم.
+                        </p>
+                        <input type="hidden" id="selected-time" name="time" value="">
+                        <input type="hidden" id="selected-full-date" name="full_date" value="">
+                        <input type="hidden" id="selected-display-date" name="display_date" value="">
+                    </div>
+                </div>
+                <button type="button" class="submit-btn next-step" data-step-to="4">
+                    الخطوة التالية: إدخال البيانات <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <div class="booking-section" id="step-info" style="display:none;">
+                <h3><i class="fa-solid fa-user"></i> أدخل بياناتك للتأكيد</h3>
+                
+                <div class="booking-summary">
+                    <h4>ملخص الحجز</h4>
+                    <div class="summary-item">
+                        <span>الخدمة:</span>
+                        <strong id="summary-service">...</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>الطبيب:</span>
+                        <strong id="summary-doctor">...</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>التاريخ والوقت:</span>
+                        <strong id="summary-datetime">...</strong>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name"><i class="fa-solid fa-user-edit"></i> الاسم كاملاً *</label>
+                    <input type="text" id="name" name="name" required placeholder="الاسم كاملاً">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone"><i class="fa-solid fa-phone"></i> رقم الهاتف (واتساب) *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="مثال: 01xxxxxxxxxx" maxlength="11" minlength="11">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes"><i class="fa-solid fa-note-sticky"></i> ملاحظات إضافية (اختياري)</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="أدخل أي ملاحظات لديك بخصوص الحجز"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="final-submit-btn">
+                    <i class="fa-solid fa-calendar-check"></i> تأكيد وحجز الموعد
+                </button>
+            </div>
+
+        </form>
+
+        <div class="notes-section">
+            <h3><i class="fa-solid fa-info-circle"></i> معلومات مهمة عن العيادة</h3>
+            <div class="notes-grid">
+                
+                <div class="notes-card">
+                    <h4><i class="fa-solid fa-money-bill-wave"></i> أسعار الكشوفات</h4>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span class="service-name">استشارة طبية عامة</span>
+                            <span class="price">100 ج.م</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="service-name">حشو وعلاج التسوس</span>
+                            <span class="price">200 ج.م</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="service-name">تقويم الأسنان</span>
+                            <span class="price">500 ج.م</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="service-name">تنظيف وتبييض الأسنان</span>
+                            <span class="price">1,500 ج.م</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 15px; font-size: 12px; color: var(--text-color); font-style: italic;">
+                        * الأسعار قابلة للتغيير حسب حالة الأسنان
+                    </p>
+                </div>
+
+                <div class="notes-card">
+                    <h4><i class="fa-solid fa-star"></i> مميزات العيادة</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> أحدث الأجهزة والتقنيات الطبية</li>
+                        <li><i class="fa-solid fa-check"></i> فريق طبي متخصص وذو خبرة</li>
+                        <li><i class="fa-solid fa-check"></i> بيئة نظيفة ومعقمة بالكامل</li>
+                        <li><i class="fa-solid fa-check"></i> خدمة عملاء متميزة</li>
+                        <li><i class="fa-solid fa-check"></i> مواعيد مرنة تناسب الجميع</li>
+                        <li><i class="fa-solid fa-check"></i> ضمان على جميع الخدمات</li>
+                    </ul>
+                </div>
+
+                <div class="notes-card">
+                    <h4><i class="fa-solid fa-exclamation-triangle"></i> ملاحظات مهمة</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-clock"></i> يرجى الحضور قبل الموعد بـ 10 دقائق</li>
+                        <li><i class="fa-solid fa-phone"></i> سيتم التواصل معك لتأكيد الموعد</li>
+                        <li><i class="fa-solid fa-calendar-xmark"></i> يمكن إلغاء الموعد قبل 24 ساعة</li>
+                        <li><i class="fa-solid fa-id-card"></i> احضر الهوية الشخصية معك</li>
+                        <li><i class="fa-solid fa-mask"></i> ارتداء الكمامة إجباري</li>
+                        <li><i class="fa-solid fa-heart"></i> نتمنى لك رحلة علاجية مريحة</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { 
+            db, 
+            rtdb, 
+            ref, 
+            push, 
+            onValue, 
+            set 
+        } from './firebase_config.js';
+
+        const WHATSAPP_NUMBER = '201099448835';
+        const BOOKINGS_COLLECTION = 'bookings';
+        const SLOTS_COLLECTION = 'bookedSlots';
+
+        const APPOINTMENT_DURATION_MINUTES = 30;
+        const CLINIC_OPEN_TIME = { hours: 8, minutes: 30 };
+        const CLINIC_CLOSE_TIME = { hours: 22, minutes: 0 };
+
+        let bookedSlotsCache = new Set();
+        let currentDisplayDate = new Date();
+        currentDisplayDate.setHours(0, 0, 0, 0);
+
+        function generateAllSlots() {
+            const slots = [];
+            let currentTime = CLINIC_OPEN_TIME.hours * 60 + CLINIC_OPEN_TIME.minutes;
+            const closeTime = CLINIC_CLOSE_TIME.hours * 60 + CLINIC_CLOSE_TIME.minutes;
+
+            while (currentTime < closeTime) {
+                const hour = Math.floor(currentTime / 60);
+                const minute = currentTime % 60;
+                
+                const time24h = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+                
+                const hour12 = hour % 12 || 12;
+                const period = hour < 12 || hour === 24 ? 'ص' : 'م'; 
+                const displayTime = `${hour12}:${String(minute).padStart(2, '0')} ${period}`;
+
+                slots.push({ time24h, displayTime });
+
+                currentTime += APPOINTMENT_DURATION_MINUTES;
+            }
+            return slots;
+        }
+        const ALL_AVAILABLE_SLOTS = generateAllSlots();
+
+        function generateTimeSlots(fullDate) {
+            const timeSlotsContainer = document.getElementById('time-slots');
+            const selectedDateDisplay = document.getElementById('selected-date-display');
+            const noSlotsMessage = document.getElementById('no-slots-message');
+            
+            const dateObj = new Date(fullDate);
+            const day = dateObj.toLocaleDateString('ar-EG', { weekday: 'long' });
+            const dayOfMonth = dateObj.getDate();
+            const month = dateObj.toLocaleDateString('ar-EG', { month: 'long' });
+            const year = dateObj.getFullYear();
+            selectedDateDisplay.textContent = `${day}، ${dayOfMonth} ${month} ${year}`;
+
+            timeSlotsContainer.innerHTML = '';
+            noSlotsMessage.style.display = 'none';
+            
+            let slotsFound = false;
+            ALL_AVAILABLE_SLOTS.forEach(slot => {
+                const slotKey = `${fullDate}|${slot.time24h}`;
+                const isDisabled = bookedSlotsCache.has(slotKey);
+
+                const slotElement = document.createElement('div');
+                slotElement.className = `time-slot ${isDisabled ? 'disabled' : ''}`;
+                slotElement.dataset.time24h = slot.time24h;
+                slotElement.textContent = slot.displayTime;
+
+                if (!isDisabled) {
+                    slotsFound = true;
+                    slotElement.addEventListener('click', () => {
+                        document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+                        slotElement.classList.add('selected');
+                        document.getElementById('selected-time').value = slot.time24h;
+                        document.getElementById('selected-full-date').value = fullDate;
+                        document.getElementById('selected-display-date').value = selectedDateDisplay.textContent;
+                        updateSummary();
+                    });
+                }
+                timeSlotsContainer.appendChild(slotElement);
+            });
+
+            if (!slotsFound) {
+                noSlotsMessage.textContent = 'لا توجد مواعيد متاحة في هذا اليوم.';
+                noSlotsMessage.style.display = 'block';
+            }
+        }
+
+        function renderCalendar(year, month) {
+            const grid = document.getElementById('days-grid');
+            const monthYearHeader = document.getElementById('current-month-year');
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); 
+
+            const date = new Date(year, month);
+            currentDisplayDate = date; 
+            
+            const monthName = date.toLocaleDateString('ar-EG', { month: 'long' });
+            monthYearHeader.textContent = `${monthName} ${year}`;
+            
+            while (grid.children.length > 7) {
+                grid.removeChild(grid.lastChild);
+            }
+
+            let firstDayIndex = new Date(year, month, 1).getDay();
+            
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyCell = document.createElement('span');
+                emptyCell.className = 'day-cell disabled';
+                grid.appendChild(emptyCell);
+            }
+
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateCell = new Date(year, month, day);
+                const fullDateISO = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                
+                const dayCell = document.createElement('span');
+                dayCell.textContent = day;
+                dayCell.dataset.fullDate = fullDateISO;
+
+                const isPastDay = dateCell < today;
+                const isFriday = dateCell.getDay() === 5;
+                const isToday = dateCell.toDateString() === today.toDateString();
+                
+                if (isPastDay || isFriday) {
+                    dayCell.className = 'day-cell disabled';
+                } else {
+                    dayCell.className = 'day-cell available';
+                    if (isToday) {
+                        dayCell.classList.add('current-day');
+                    }
+
+                    dayCell.addEventListener('click', () => {
+                        document.querySelectorAll('.day-cell.selected').forEach(d => d.classList.remove('selected'));
+                        dayCell.classList.add('selected');
+                        generateTimeSlots(fullDateISO);
+                    });
+                }
+                grid.appendChild(dayCell);
+            }
+        }
+
+        window.changeMonth = function(delta) {
+            const newDate = new Date(currentDisplayDate.getFullYear(), currentDisplayDate.getMonth() + delta, 1);
+            const today = new Date();
+            if (newDate < new Date(today.getFullYear(), today.getMonth(), 1)) {
+                return; 
+            }
+            renderCalendar(newDate.getFullYear(), newDate.getMonth());
+        }
+
+        function setupSlotsListener() {
+            if (!rtdb) return;
+            
+            const slotsRef = ref(rtdb, SLOTS_COLLECTION);
+            
+            onValue(slotsRef, (snapshot) => {
+                bookedSlotsCache.clear();
+                const slotsObject = snapshot.val();
+                
+                if (slotsObject) {
+                    Object.values(slotsObject).forEach(slotData => {
+                        if (slotData.fullDate && slotData.time) {
+                            const slotKey = `${slotData.fullDate}|${slotData.time}`;
+                            bookedSlotsCache.add(slotKey);
+                        }
+                    });
+                }
+                
+                console.log(`تم جلب ${bookedSlotsCache.size} موعد محجوز من Firebase.`);
+                
+                const selectedDateElement = document.querySelector('.day-cell.selected');
+                if (selectedDateElement) {
+                    const fullDate = selectedDateElement.dataset.fullDate;
+                    generateTimeSlots(fullDate);
+                }
+            }, (error) => {
+                console.error("Error listening to booked slots:", error);
+            });
+        }
+        
+        const errorMessage = document.getElementById('error-message');
+        const successMessage = document.getElementById('success-message');
+
+        document.getElementById('booking-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+            const selectedService = document.querySelector('input[name="service"]:checked').value;
+            const selectedDoctor = document.querySelector('input[name="doctor"]:checked').value;
+            
+            const selectedFullDate = document.getElementById('selected-full-date').value;
+            const selectedTime = document.getElementById('selected-time').value;
+            const displayDate = document.getElementById('selected-display-date').value;
+            
+            const submitBtn = document.getElementById('final-submit-btn');
+
+            if (!selectedFullDate || !selectedTime || !name || phone.length !== 11) {
+                errorMessage.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> خطأ في البيانات: يرجى التأكد من اختيار التاريخ والوقت، وأن رقم الهاتف صحيح ومكون من 11 رقم.';
+                errorMessage.style.display = 'block';
+                window.scrollTo({ top: errorMessage.offsetTop - 50, behavior: 'smooth' });
+                return;
+            }
+            
+            if (bookedSlotsCache.has(`${selectedFullDate}|${selectedTime}`)) {
+                 errorMessage.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> خطأ: لقد تم حجز هذا الموعد للتو! يرجى اختيار موعد آخر.';
+                 errorMessage.style.display = 'block';
+                 window.scrollTo({ top: errorMessage.offsetTop - 50, behavior: 'smooth' });
+                 return;
+            }
+
+            const currentTimestamp = new Date().toISOString(); 
+            
+            const displayTime = ALL_AVAILABLE_SLOTS.find(s => s.time24h === selectedTime)?.displayTime || selectedTime;
+            
+            const bookingData = {
+                name: name,
+                phone: phone,
+                service: selectedService,
+                doctor: selectedDoctor,
+                fullDate: selectedFullDate,
+                time: displayTime,
+                time24h: selectedTime,
+                displayDate: displayDate,
+                status: 'pending', 
+                notes: notes,
+                createdAt: currentTimestamp,
+                source: 'client_booking'
+            };
+
+            const slotLockData = {
+                fullDate: selectedFullDate,
+                time: selectedTime,
+                bookedAt: currentTimestamp,
+                source: 'client_booking' 
+            };
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري تأكيد الموعد...';
+
+            try {
+                const newBookingRef = push(ref(rtdb, BOOKINGS_COLLECTION), bookingData);
+                const bookingId = newBookingRef.key.substring(0, 8);
+                
+                await push(ref(rtdb, SLOTS_COLLECTION), slotLockData);
+
+                const whatsappMsg = `مرحباً دكتور، أود تأكيد حجز الموعد التالي (رقم: ${bookingId}):\n\n*الاسم*: ${name}\n*الخدمة*: ${selectedService}\n*الطبيب*: ${selectedDoctor}\n*التاريخ والوقت*: ${displayDate} - ${ALL_AVAILABLE_SLOTS.find(s => s.time24h === selectedTime).displayTime}\n\n*ملاحظات*: ${notes || 'لا يوجد'}\n\nشكراً لك.`;
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMsg)}`;
+
+                successMessage.innerHTML = `<i class="fa-solid fa-circle-check"></i> تم حجز الموعد بنجاح! موعدك هو ${displayDate} الساعة ${ALL_AVAILABLE_SLOTS.find(s => s.time24h === selectedTime).displayTime}. سيتم التواصل معك قريباً.`;
+                successMessage.style.display = 'block';
+                
+                submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> فتح الواتساب للتأكيد النهائي';
+                submitBtn.onclick = function() {
+                    window.open(whatsappUrl, '_blank');
+                    return false;
+                };
+                submitBtn.disabled = false;
+                
+                window.scrollTo({ top: successMessage.offsetTop - 50, behavior: 'smooth' });
+
+            } catch (error) {
+                console.error("Firebase Booking Error:", error);
+                errorMessage.innerHTML = '<i class="fa-solid fa-cloud-bolt"></i> فشل الحجز: حدث خطأ أثناء الاتصال بالخادم. يرجى المحاولة مرة أخرى.';
+                errorMessage.style.display = 'block';
+                submitBtn.textContent = 'تأكيد وحجز الموعد';
+                submitBtn.disabled = false;
+                window.scrollTo({ top: errorMessage.offsetTop - 50, behavior: 'smooth' });
+            }
+        }); 
+        
+        function updateStep(stepNumber) {
+            document.querySelectorAll('.booking-steps .step').forEach(step => {
+                const stepNum = parseInt(step.dataset.step);
+                if (stepNum < stepNumber) {
+                    step.classList.add('completed');
+                    step.classList.remove('active');
+                } else if (stepNum === stepNumber) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                } else {
+                    step.classList.remove('active', 'completed');
+                }
+            });
+            
+            ['step-service', 'step-doctor', 'step-time', 'step-info'].forEach((id, index) => {
+                document.getElementById(id).style.display = (index + 1) === stepNumber ? 'block' : 'none';
+            });
+        }
+        
+        function updateSummary() {
+            const selectedService = document.querySelector('input[name="service"]:checked').value;
+            const selectedDoctor = document.querySelector('input[name="doctor"]:checked').value;
+            const displayDate = document.getElementById('selected-display-date').value;
+            const time24h = document.getElementById('selected-time').value;
+            const displayTime = time24h ? ALL_AVAILABLE_SLOTS.find(s => s.time24h === time24h)?.displayTime : 'لم يتم الاختيار';
+            
+            document.getElementById('summary-service').textContent = selectedService;
+            document.getElementById('summary-doctor').textContent = selectedDoctor;
+            document.getElementById('summary-datetime').textContent = displayDate && displayTime ? `${displayDate}، الساعة ${displayTime}` : 'لم يتم الاختيار';
+        }
+
+        document.querySelectorAll('.next-step').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const stepTo = parseInt(btn.dataset.stepTo);
+                updateStep(stepTo);
+                updateSummary();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                card.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+
+        document.querySelectorAll('.doctor-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.doctor-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                card.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCalendar(currentDisplayDate.getFullYear(), currentDisplayDate.getMonth());
+            setupSlotsListener();
+            updateStep(1);
+        });
+
+    </script>
+</body>
+</html>

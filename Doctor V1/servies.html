@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>د .كريم عبدالله - خدماتنا</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* New Styles for Services Page */
+        .service-detail-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--primary-color);
+        }
+        .service-detail-card h3 {
+            font-size: 30px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #eee;
+            padding-bottom: 10px;
+        }
+        .service-detail-card p {
+            line-height: 1.8;
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+        .service-detail-card ul {
+            list-style: none;
+            padding-right: 20px;
+            margin-bottom: 20px;
+        }
+        .service-detail-card ul li {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        .service-detail-card ul li i {
+            color: var(--primary-color);
+            margin-left: 10px;
+        }
+        body.en .service-detail-card {
+            border-left: 5px solid var(--primary-color);
+            border-right: none;
+        }
+        body.en .service-detail-card ul {
+            padding-left: 20px;
+            padding-right: 0;
+        }
+        body.en .service-detail-card ul li i {
+            margin-right: 10px;
+            margin-left: 0;
+        }
+
+        /* Before & After Section */
+        .before-after-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .case-study {
+            background: var(--light-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .case-study h4 {
+            font-size: 22px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        .case-study p {
+            font-size: 14px;
+            color: var(--text-color);
+            padding: 0 20px 20px;
+        }
+        .images-container {
+            display: flex;
+            justify-content: space-around;
+            background: #f0f7ff;
+            padding: 10px;
+        }
+        .images-container div {
+            flex: 1;
+            margin: 5px;
+            text-align: center;
+        }
+        .images-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        .images-container img:hover {
+            transform: scale(1.03);
+        }
+        .images-container span {
+            display: block;
+            font-weight: 700;
+            margin-top: 5px;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .before-after-grid {
+                grid-template-columns: 1fr;
+            }
+            .service-detail-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    <header>
+        <nav>
+            <h1 class="logo"><a href="../index.html" style="text-decoration: none; color: var(--dark-color);">DR.KAREM <span><i class="fa-solid fa-tooth"></i></span></a></h1>
+            <ul class="nav-links">
+                <li><a href="../index.html#home-section" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                <li><a href="about.html" data-ar="عن الطبيب" data-en="About">عن الطبيب</a></li>
+                <li><a class="home" href="#services-detail-section" data-ar="الخدمات" data-en="Services">الخدمات</a></li>
+                <li><a href="booking.html" data-ar="حجز موعد" data-en="Book Appointment">حجز موعد</a></li>
+                <li><a href="../index.html#testimonials-section" data-ar="اراء العملاء" data-en="Testimonials">اراء العملاء</a></li>
+                <li><a href="../index.html#contact-section" data-ar="تواصل" data-en="Contact">تواصل</a></li>
+            </ul>
+            <div class="btns">
+                <button class="lang-switcher" id="lang-switcher" data-current-lang="ar"><i class="fa-solid fa-globe"></i> <span data-ar="English" data-en="العربية">English</span> </button>
+            </div>
+            <div class="menu-btn"><i class="fa-solid fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <section class="services-section" id="services-detail-section" style="padding-top: 50px;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-left" data-ar="خدماتنا الطبية الشاملة" data-en="Our Comprehensive Medical Services">خدماتنا الطبية الشاملة</h2>
+            <p class="section-subtitle" data-aos="fade-right" data-ar="تغطية كاملة لاحتياجات فمك وأسنانك بأحدث التقنيات وبإشراف د. كريم عبدالله." data-en="Full coverage for your oral and dental needs with the latest technologies under the supervision of Dr. Karim Abdullah.">تغطية كاملة لاحتياجات فمك وأسنانك بأحدث التقنيات وبإشراف د. كريم عبدالله.</p>
+            
+            <div class="service-detail-card" data-aos="fade-up">
+                <h3 data-ar="زراعة الأسنان - استعادة الابتسامة والجودة" data-en="Dental Implants - Restoring Smile and Quality"><i class="fa-solid fa-people-arrows"></i> زراعة الأسنان</h3>
+                <p data-ar="نوفر حلولاً دائمة وفعالة لتعويض الأسنان المفقودة باستخدام أفضل أنواع الزرعات العالمية وبتقنية الزراعة الموجهة (Guided Surgery) لضمان الدقة وتخفيف فترة التعافي. زراعة الأسنان لدينا تأتي بضمان مدى الحياة." data-en="We provide permanent and effective solutions for replacing missing teeth using the best international implant types and Guided Surgery technology to ensure precision and reduce recovery time. Our dental implants come with a lifetime guarantee.">نوفر حلولاً دائمة وفعالة لتعويض الأسنان المفقودة باستخدام أفضل أنواع الزرعات العالمية وبتقنية الزراعة الموجهة (Guided Surgery) لضمان الدقة وتخفيف فترة التعافي. زراعة الأسنان لدينا تأتي بضمان مدى الحياة.</p>
+                <ul data-ar="أبرز مزايا الزراعة لدينا:" data-en="Key Advantages of our Implants:">
+                    <li data-ar="زراعة فورية في جلسة واحدة." data-en="Immediate implantation in one session."><i class="fa-solid fa-check"></i> زراعة فورية في جلسة واحدة.</li>
+                    <li data-ar="زراعة الفك الكامل بأحدث بروتوكولات (All-on-4/6)." data-en="Full arch restoration with the latest All-on-4/6 protocols."><i class="fa-solid fa-check"></i> زراعة الفك الكامل بأحدث بروتوكولات (All-on-4/6).</li>
+                    <li data-ar="استخدام تقنيات الليزر في جميع مراحل الجراحة." data-en="Use of laser technology in all surgical stages."><i class="fa-solid fa-check"></i> استخدام تقنيات الليزر في جميع مراحل الجراحة.</li>
+                </ul>
+            </div>
+
+            <div class="service-detail-card" data-aos="fade-up" data-aos-delay="100">
+                <h3 data-ar="تجميل الأسنان (هوليوود سمايل)" data-en="Cosmetic Dentistry (Hollywood Smile)"><i class="fa-solid fa-tooth"></i> تجميل الأسنان</h3>
+                <p data-ar="نحول ابتسامتك العادية إلى ابتسامة هوليوود المبهرة باستخدام قشور الفينير واللومينير فائقة الرقة. تبدأ العملية بتصميم رقمي للابتسامة (DSD) لتتمكن من رؤية النتيجة النهائية قبل بدء العمل، مما يضمن تحقيق توقعاتك الجمالية." data-en="We transform your regular smile into a dazzling Hollywood smile using ultra-thin Veneers and Lumineers. The process begins with Digital Smile Design (DSD) so you can see the final result before starting work, ensuring your aesthetic expectations are met.">نحول ابتسامتك العادية إلى ابتسامة هوليوود المبهرة باستخدام قشور الفينير واللومينير فائقة الرقة. تبدأ العملية بتصميم رقمي للابتسامة (DSD) لتتمكن من رؤية النتيجة النهائية قبل بدء العمل، مما يضمن تحقيق توقعاتك الجمالية.</p>
+                <ul data-ar="أنواع القشور التجميلية:" data-en="Types of Cosmetic Veneers:">
+                    <li data-ar="فينير (Veneers) لتغطية التصبغات والكسور الكبيرة." data-en="Veneers for covering major stains and fractures."><i class="fa-solid fa-check"></i> فينير (Veneers) لتغطية التصبغات والكسور الكبيرة.</li>
+                    <li data-ar="لومينير (Lumineers) لا تحتاج إلى برد للأسنان." data-en="Lumineers that do not require tooth preparation."><i class="fa-solid fa-check"></i> لومينير (Lumineers) لا تحتاج إلى برد للأسنان.</li>
+                    <li data-ar="تجميل اللثة بالليزر لتناسق الابتسامة." data-en="Gum contouring with laser for smile harmony."><i class="fa-solid fa-check"></i> تجميل اللثة بالليزر لتناسق الابتسامة.</li>
+                </ul>
+            </div>
+            
+            <div class="service-detail-card" data-aos="fade-up" data-aos-delay="200">
+                <h3 data-ar="علاج وحشو العصب المتخصص" data-en="Specialized Root Canal Treatment"><i class="fa-solid fa-syringe"></i> علاج العصب</h3>
+                <p data-ar="نستخدم تقنية الروتاري الحديثة (Rotary Endodontics) والمجهر الجراحي (Dental Microscope) في جميع علاجات العصب. هذا يضمن إزالة دقيقة للبكتيريا والأنسجة المصابة وحفظ السن الطبيعي بأقل ألم ممكن، وغالباً ما يتم العلاج في جلسة واحدة." data-en="We use modern Rotary Endodontics and the Dental Microscope in all root canal treatments. This ensures precise removal of bacteria and infected tissue and preserves the natural tooth with minimal pain, often completing the treatment in a single session.">نستخدم تقنية الروتاري الحديثة (Rotary Endodontics) والمجهر الجراحي (Dental Microscope) في جميع علاجات العصب. هذا يضمن إزالة دقيقة للبكتيريا والأنسجة المصابة وحفظ السن الطبيعي بأقل ألم ممكن، وغالباً ما يتم العلاج في جلسة واحدة.</p>
+            </div>
+
+            <a href="booking.html" class="primary-btn" style="display: block; width: fit-content; margin: 30px auto;" data-ar="احجز موعد لاستشارة الخدمة" data-en="Book Appointment for Service Consultation">احجز موعد لاستشارة الخدمة <i class="fa-solid fa-arrow-left"></i></a>
+
+        </div>
+    </section>
+
+    <section class="testimonials-section" style="padding: 60px 0; background: var(--section-bg);">
+        <div class="container">
+            <h2 class="section-title" data-aos="zoom-in" data-ar="أعمالنا: رحلة تحويل الابتسامات" data-en="Our Work: A Journey of Smile Transformation"><i class="fa-solid fa-image"></i> أعمالنا: قبل وبعد</h2>
+            <p class="section-subtitle" data-aos="zoom-in" data-ar="شاهد أمثلة من حالات حقيقية تم علاجها بنجاح في عيادتنا (صور لأغراض توضيحية)." data-en="See examples of real cases successfully treated at our clinic (Images for illustrative purposes).">شاهد أمثلة من حالات حقيقية تم علاجها بنجاح في عيادتنا (صور لأغراض توضيحية).</p>
+
+            <div class="before-after-grid">
+                
+                <div class="case-study" data-aos="fade-up" data-aos-delay="100">
+                    <div class="images-container">
+                        <div>
+                            <img src="https://via.placeholder.com/400x300/e0e0e0/555555?text=BEFORE+-+Stained" alt="قبل التجميل">
+                            <span data-ar="قبل" data-en="Before">قبل</span>
+                        </div>
+                        <div>
+                            <img src="https://via.placeholder.com/400x300/318eff/ffffff?text=AFTER+-+Hollywood+Smile" alt="بعد التجميل">
+                            <span data-ar="بعد" data-en="After">بعد</span>
+                        </div>
+                    </div>
+                    <h4 data-ar="تصميم ابتسامة هوليوود" data-en="Hollywood Smile Design">تصميم ابتسامة هوليوود</h4>
+                    <p data-ar="استخدام قشور الفينير لإخفاء التصبغات والفراغات غير المرغوبة. نتائج مبهرة في جلستين." data-en="Using veneers to hide unwanted stains and gaps. Dazzling results in two sessions.">استخدام قشور الفينير لإخفاء التصبغات والفراغات غير المرغوبة. نتائج مبهرة في جلستين.</p>
+                </div>
+
+                <div class="case-study" data-aos="fade-up" data-aos-delay="200">
+                    <div class="images-container">
+                        <div>
+                            <img src="https://via.placeholder.com/400x300/e0e0e0/555555?text=BEFORE+-+Missing+Tooth" alt="قبل الزراعة">
+                            <span data-ar="قبل" data-en="Before">قبل</span>
+                        </div>
+                        <div>
+                            <img src="https://via.placeholder.com/400x300/318eff/ffffff?text=AFTER+-+Dental+Implant" alt="بعد الزراعة">
+                            <span data-ar="بعد" data-en="After">بعد</span>
+                        </div>
+                    </div>
+                    <h4 data-ar="تعويض سن مفقود بالزراعة" data-en="Replacing a Missing Tooth with Implant">تعويض سن مفقود بالزراعة</h4>
+                    <p data-ar="إجراء زراعة فورية ناجحة لاستبدال الضرس المفقود واستعادة وظيفة المضغ." data-en="Successful immediate implant procedure to replace a missing molar and restore chewing function.">إجراء زراعة فورية ناجحة لاستبدال الضرس المفقود واستعادة وظيفة المضغ.</p>
+                </div>
+                
+                <div class="case-study" data-aos="fade-up" data-aos-delay="300">
+                    <div class="images-container">
+                        <div>
+                            <img src="https://via.placeholder.com/400x300/e0e0e0/555555?text=BEFORE+-+Yellow+Teeth" alt="قبل التبييض">
+                            <span data-ar="قبل" data-en="Before">قبل</span>
+                        </div>
+                        <div>
+                            <img src="https://via.placeholder.com/400x300/318eff/ffffff?text=AFTER+-+Laser+Whitening" alt="بعد التبييض">
+                            <span data-ar="بعد" data-en="After">بعد</span>
+                        </div>
+                    </div>
+                    <h4 data-ar="تبييض الأسنان بالليزر" data-en="Laser Teeth Whitening">تبييض الأسنان بالليزر</h4>
+                    <p data-ar="جلسة تبييض واحدة لإزالة التصبغات العميقة وتحسين لون الأسنان 6 درجات." data-en="One whitening session to remove deep stains and improve tooth color by 6 shades.">جلسة تبييض واحدة لإزالة التصبغات العميقة وتحسين لون الأسنان 6 درجات.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container">
+            <p data-ar="© 2025 د. كريم عبدالله. جميع الحقوق محفوظة." data-en="© 2025 Dr. Karim Abdullah. All Rights Reserved.">© 2025 د. كريم عبدالله. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../main.js"></script>
+</body>
+</html>
